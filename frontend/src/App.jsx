@@ -1,5 +1,54 @@
 import { useEffect, useRef, useState } from "react";
 
+const DEMO_VIDEO_URL = "https://youtu.be/1NmljBRFQVw";
+
+function toYoutubeEmbed(url) {
+  const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+  return m ? `https://www.youtube.com/embed/${m[1]}` : "";
+}
+
+function DemoVideoPage() {
+  const embedUrl = toYoutubeEmbed(DEMO_VIDEO_URL);
+  return (
+    <div className="card" style={{ maxWidth: 820, fontSize: 14 }}>
+      <h2 style={{ marginTop: 0 }}>Demo Video</h2>
+      {!DEMO_VIDEO_URL ? (
+        <p className="muted">
+          Unlisted YouTube walkthrough link will be added here right after upload.
+        </p>
+      ) : (
+        <>
+          <p>
+            Watch on YouTube:{" "}
+            <a href={DEMO_VIDEO_URL} target="_blank" rel="noreferrer">
+              {DEMO_VIDEO_URL}
+            </a>
+          </p>
+          {embedUrl && (
+            <div style={{ position: "relative", paddingBottom: "56.25%", height: 0, marginTop: 12 }}>
+              <iframe
+                src={embedUrl}
+                title="Zesto Review Insights Demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  height: "100%",
+                  border: 0,
+                  borderRadius: 6,
+                }}
+              />
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
 function SplitBar({ positive, negative, neutral, total }) {
   if (!total) return <div className="bar" />;
   return (
@@ -226,6 +275,12 @@ export default function App() {
           >
             How I Built This
           </button>
+          <button
+            className={`btn ${page === "video" ? "btn-primary" : ""}`}
+            onClick={() => setPage("video")}
+          >
+            Demo Video
+          </button>
           <input ref={fileRef} type="file" accept=".csv" hidden onChange={handleUpload} />
           <button className="btn" onClick={() => fileRef.current?.click()} disabled={uploading}>
             {uploading ? "Uploading..." : "Import CSV"}
@@ -242,6 +297,8 @@ export default function App() {
 
       {page === "notes" ? (
         <HowItWorksPage />
+      ) : page === "video" ? (
+        <DemoVideoPage />
       ) : (
         <>
 

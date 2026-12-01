@@ -2,6 +2,8 @@
 
 Dashboard for Priya (PM at Zesto) to inspect customer review themes, sentiment, and underlying reviews. Built with React (Vite), Django REST Framework, and PostgreSQL.
 
+- **Demo Video (Unlisted):** https://youtu.be/1NmljBRFQVw
+
 ## How to Run
 
 1. Copy `.env.example` to `.env` and add one LLM key (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, or `ANTHROPIC_API_KEY`).
